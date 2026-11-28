@@ -1,4 +1,4 @@
-### Evidencias del Taller 2
+# Evidencias del Taller 2
 
 Capturas y evidencias de ejecución, validación y resultados del equipo Sinergia4.
 
@@ -13,3 +13,45 @@ Evidencia de la revisión, aprobación y fusión del contrato a la rama main.
 Evidencia de la ejecución exitosa de los cinco checks del Pull Request del contrato.
 
 ![Checks CI](02_pr_contrato_checks.jpeg.)
+
+
+## 3. Reinicio del entorno
+
+Ejecución exitosa de las seis tareas de reinicio del entorno.
+
+![Reinicio del entorno](03_reset_dv.jpeg)
+
+## 4. Ejecución inicial del pipeline
+
+Las cuatro tareas del pipeline_taxi finalizaron exitosamente.
+
+![Ejecución inicial](04_airflow_prueba.jpeg)
+
+## 5. Parámetros de la ejecución inicial
+
+- Cómputo: glue_small.
+- Mes: 2024-01.
+- Límite: 1000.
+- Reprocesar: false.
+- Duración: 6 minutos y 11 segundos.
+
+![Parámetros iniciales](05_parametros_prueba.jpeg)
+
+## 6. Reprocesamiento del pipeline
+
+Ejecución exitosa del mismo mes con reprocesar = true y un límite de 1000 registros. Duración: 7 minutos y 11 segundos.
+
+![Reprocesamiento](06_airflow_reproceso.jpeg)
+
+## 7. Duplicados antes de la corrección
+
+La consulta en Athena muestra 2000 filas y 1000 hashes distintos.
+
+![Duplicados antes](07_duplicados_antes.jpeg)
+
+
+## 8. Lotes de Bronze
+
+Se observan dos lotes de ingesta de 1000 registros cada uno.
+
+![Lotes Bronze](08_antes_A3_lotes_bronze.jpeg)
