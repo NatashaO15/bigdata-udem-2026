@@ -1,73 +1,177 @@
 # Evidencias del Taller 2
 
-Capturas y evidencias de ejecución, validación y resultados del equipo Sinergia4.
+**Equipo:** Sinergia4
 
-## 1. Aprobación del Pull Request del contrato
+Evidencias de ejecución, validación y resultados del equipo.
 
-Evidencia de la revisión, aprobación y fusión del contrato a la rama main.
+## 01. Git y CI/CD
 
-![PR aprobado](01_pr_contrato_aprobado.jpeg)
+<details>
+<summary>Ver evidencias de aprobación y pruebas</summary>
 
-## 2. Validación de los cinco checks del CI
+### Aprobación del contrato
 
-Evidencia de la ejecución exitosa de los cinco checks del Pull Request del contrato.
+![PR contrato](01_pr_contrato_aprobado.jpeg)
+
+### Checks del contrato
 
 ![Checks CI](02_pr_contrato_checks.jpeg.)
 
-## 3. Reinicio del entorno
+### Pruebas del pipeline
 
-Ejecución exitosa de las seis tareas de reinicio del entorno.
+418 pruebas aprobadas, una omitida y 89 pruebas de Airflow aprobadas.
 
-![Reinicio del entorno](03_reset_dv.jpeg)
+![Pruebas](11_make_test_verde.jpeg)
 
-## 4. Ejecución inicial del pipeline
+### Checks del código del equipo
 
-Las cuatro tareas del pipeline_taxi finalizaron exitosamente.
+![Checks código](25_pr_codigo_checks.jpeg)
 
-![Ejecución inicial](04_airflow_prueba.jpeg)
+### Aprobación y fusión del código
 
-## 5. Parámetros de la ejecución inicial
+![PR código](26_pr_codigo_aprobado.jpeg)
 
-- Cómputo: glue_small.
-- Mes: 2024-01.
-- Límite: 1000.
-- Reprocesar: false.
-- Duración: 6 minutos y 11 segundos.
+</details>
 
-![Parámetros iniciales](05_parametros_prueba.jpeg)
+## 02. Preparación del entorno
 
-## 6. Reprocesamiento del pipeline
+<details>
+<summary>Ver evidencias de preparación</summary>
 
-Ejecución exitosa del mismo mes con reprocesar = true y un límite de 1000 registros. Duración: 7 minutos y 11 segundos.
+### Reinicio del entorno
+
+![Reset dev](03_reset_dv.jpeg)
+
+### Ejecución inicial del pipeline
+
+![Airflow](04_airflow_prueba.jpeg)
+
+### Parámetros de ejecución
+
+![Parámetros](05_parametros_prueba.jpeg)
+
+</details>
+
+## 03. Antes de deduplicar
+
+<details>
+<summary>Ver evidencias antes de la corrección</summary>
+
+### Reprocesamiento inicial
 
 ![Reprocesamiento](06_airflow_reproceso.jpeg)
 
-## 7. Duplicados antes de la corrección
+### Validación de duplicados
 
-La consulta en Athena muestra 2000 filas y 1000 hashes distintos.
+![Duplicados](07_duplicados_antes.jpeg)
 
-![Duplicados antes](07_duplicados_antes.jpeg)
+### Lotes de Bronze
 
-## 8. Lotes de Bronze
+![Bronze](08_antes_A3_lotes_bronze.jpeg)
 
-Se observan dos lotes de ingesta de 1000 registros cada uno.
+### Comparación Silver y Gold
 
-![Lotes Bronze](08_antes_A3_lotes_bronze.jpeg)
+![Silver y Gold](09_antes_A4_silver_vs_gold.jpeg)
 
-## 9. Comparación de Silver y Gold antes de deduplicar
+### Validación en Snowflake
 
-En Athena se obtuvieron 2000 filas en Silver y 8000 viajes en Gold.
+![Snowflake](10_antes_snowflake.jpeg)
 
-![Silver y Gold antes](09_silver_gold_antes.jpeg)
+</details>
 
-## 10. Validación en Snowflake antes de deduplicar
+## 04. Después de deduplicar
 
-Se obtuvieron 304 filas agrupadas y una suma de 8000 viajes.
+<details>
+<summary>Ver evidencias después de la corrección</summary>
 
-![Snowflake antes](10_snowflake_antes.jpeg)
+### Ejecución del pipeline
 
-## 11. Pruebas del pipeline
+![Airflow](12_airflow_despues.jpeg)
 
-Se obtuvieron 418 pruebas exitosas, una omitida y 89 pruebas de Airflow exitosas.
+### Parámetros de ejecución
 
-![Pruebas pytest](11_pruebas_pytest.jpeg)
+![Parámetros](13_parametros_despues.jpeg)
+
+### Validación de hashes
+
+![Hashes](14_hashes_despues.jpeg)
+
+### Verificación de duplicados
+
+![Sin duplicados](15_sin_duplicados.jpeg)
+
+### Lotes de Bronze
+
+![Bronze](16_bronze_tres_lotes.jpeg)
+
+### Comparación Silver y Gold
+
+![Silver y Gold](17_silver_gold_despues.jpeg)
+
+### Validación en Snowflake
+
+![Snowflake](18_snowflake_despues.jpeg)
+
+</details>
+
+## 05. Reprocesamiento
+
+<details>
+<summary>Ver evidencias del reprocesamiento</summary>
+
+### Ejecución del pipeline
+
+![Airflow](19_airflow_reproceso_final.jpeg)
+
+### Parámetros de ejecución
+
+![Parámetros](20_parametros_reproceso_final.jpeg)
+
+### Validación de hashes
+
+![Hashes](21_hashes_reproceso.jpeg)
+
+### Lotes de Bronze
+
+![Bronze](22_bronze_cuatro_lotes.jpeg)
+
+### Comparación Silver y Gold
+
+![Silver y Gold](23_silver_gold_reproceso.jpeg)
+
+### Validación en Snowflake
+
+![Snowflake](24_snowflake_reproceso.jpeg)
+
+</details>
+
+## Resumen de las pruebas de deduplicación
+
+Pruebas de enero de 2024 con límite de 1000 registros.
+
+| Indicador | Antes | Después | Reproceso |
+|---|---:|---:|---:|
+| Lotes de Bronze | 2 | 3 | 4 |
+| Filas de Silver | 2000 | 1000 | 1000 |
+| Hashes distintos | 1000 | 1000 | 1000 |
+| Viajes en Gold de la casa | 8000 | 1000 | 1000 |
+| Viajes en Snowflake | 8000 | 1000 | 1000 |
+
+## 06. Ejecución final del pipeline
+
+Pendiente.
+
+## 07. Conciliación entre capas
+
+Pendiente.
+
+## 08. Costos de ejecución
+
+Pendiente.
+
+## 09. Resultados de negocio
+
+Pendiente.
+
+
+
