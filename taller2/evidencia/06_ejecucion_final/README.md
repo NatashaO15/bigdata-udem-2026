@@ -1,0 +1,24 @@
+# Evidencias de la ejecución final
+
+## 1. Reinicio del entorno
+
+Las seis tareas de reinicio finalizaron exitosamente.
+
+![Reset final](27_reset_ejecucion_final.jpeg)
+
+## 2. Ejecución completa de enero de 2024
+
+Las cuatro tareas del pipeline finalizaron exitosamente.
+
+Duración total: 10 minutos y 44 segundos.
+
+![Airflow enero](28_airflow_enero.jpeg)
+
+### Parámetros de ejecución
+
+- Cómputo: glue_small.
+- Mes: 2024-01.
+- Límite: todos.
+- Reprocesar: false.
+
+![Parámetros enero](29_parametros_enero.jpeg)
