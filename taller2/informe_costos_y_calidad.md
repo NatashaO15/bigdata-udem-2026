@@ -32,8 +32,7 @@
  
 ## 2.1 Conciliación entre capas
  
-Las cifras cuadran en las cuatro capas, en los 12 meses, y la diferencia es **0** en cada cruce. El detalle mes por mes está en [`conciliacion.sql`](conciliacion.sql) y en [`evidencia/conciliacion_athena_12_meses.csv`](evidencia/conciliacion_athena_12_meses.csv).
- 
+Las cifras cuadran en las cuatro capas, en los 12 meses, y la diferencia es **0** en cada cruce. 
 | Cruce | Cifra de 2024 | Diferencia |
 |---|---|---|
 | Bronze (Athena) | 239 470 448 filas | |
@@ -78,11 +77,10 @@ Las cifras cuadran en las cuatro capas, en los 12 meses, y la diferencia es **0*
  
 - En el **antes**, cada viaje está dos veces en silver, y gold suma **8 veces** la cifra real: 2 por los viajes, 2 por las zonas y 2 por el clima. La consulta de filas repetidas devuelve cada hash con `veces = 2`.
 - En el **después**, la misma consulta sale vacía, y silver, gold y Snowflake suman exactamente los 1 000 viajes.
-- Consultas: `SELECT COUNT(*), COUNT(DISTINCT _hash_fila) FROM bigdata_lake.dev_silver_fhvhv WHERE mes = '2024-01'`, la búsqueda de `_hash_fila` con `COUNT(*) > 1`, los lotes de bronze por `_id_lote` y la suma de `viajes` en gold y en Snowflake. Capturas en [`evidencia/03_antes_deduplicar`](evidencia/03_antes_deduplicar/) y [`evidencia/04_despues_deduplicar`](evidencia/04_despues_deduplicar/).
+- Consultas: `SELECT COUNT(*), COUNT(DISTINCT _hash_fila) FROM bigdata_lake.dev_silver_fhvhv WHERE mes = '2024-01'`, la búsqueda de `_hash_fila` con `COUNT(*) > 1`, los lotes de bronze por `_id_lote` y la suma de `viajes` en gold y en Snowflake. 
 ### 2.2.3 Qué pasó al reprocesar
  
-Se corrió enero otra vez con `reprocesar` marcado. Bronze creó un **cuarto lote**, como en cada reproceso, pero silver siguió en **1 000 filas y 1 000 hashes**, y gold y Snowflake en **1 000 viajes**. Silver no hereda el lote nuevo: el pipeline es idempotente. Capturas en [`evidencia/05_reprocesamiento`](evidencia/05_reprocesamiento/).
- 
+Se corrió enero otra vez con `reprocesar` marcado. Bronze creó un **cuarto lote**, como en cada reproceso, pero silver siguió en **1 000 filas y 1 000 hashes**, y gold y Snowflake en **1 000 viajes**. Silver no hereda el lote nuevo: el pipeline es idempotente. 
 ### 2.2.4 Advertencia: contar filas de gold no detecta duplicados
  
 Antes y después, nuestra tabla de gold tuvo **las mismas 304 filas**, porque gold agrupa por fecha, zona y empresa. Lo que se infló fue la columna `viajes` (8 000 contra 1 000). Por eso siempre se compara la **suma de viajes** con las filas de silver, nunca el número de filas de gold.
