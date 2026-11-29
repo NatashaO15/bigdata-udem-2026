@@ -37,6 +37,8 @@ El detalle mensual y las consultas de validación se encuentran en [conciliacion
 | **Total AWS Glue** | **4,409 DPU-h** | **USD 1,94** |
 | Snowflake (X-Small) | 3,2534 créditos | Cuenta de prueba |
 
+Los 3,2534 créditos de Snowflake corresponden al consumo acumulado del warehouse BIGDATA_WH desde el 18 de noviembre de 2026 hasta la consulta realizada el 28 de noviembre. Este consumo puede incluir otras actividades del curso.
+
 La ejecución de los 12 meses tardó 2 horas, 5 minutos y 34 segundos. Con `glue_small`, el promedio mensual fue de 10:35 minutos, mientras que febrero con `glue_medium` tardó 9:12 minutos.
 
 **Configuración recomendada:** `glue_small`, debido a su menor costo y tiempo de ejecución adecuado. Duplicar los workers solo representó una reducción observada del 13 % en el tiempo, aunque la comparación corresponde a meses diferentes.
@@ -84,7 +86,7 @@ FROM BIGDATA.DEV.SINERGIA4_CONCENTRACION_LLUVIA;
 
 ### 4.3. Reprocesamiento
 
-Al reprocesar enero con `limite = 1000`, Bronze alcanzó cuatro lotes, mientras que Silver, Gold y Snowflake mantuvieron los 1.000 viajes. Esto demuestra la idempotencia del pipeline.
+Al reprocesar enero con `limite = 1000`, Bronze alcanzó cuatro lotes, mientras que Silver, Gold y Snowflake mantuvieron los 1.000 viajes. Esto demuestra la idempotencia del pipeline. [Evidencias de reprocesamiento](evidencia/05_reprocesamiento/).
 
 ### 4.4. Validación de viajes en Gold
 
