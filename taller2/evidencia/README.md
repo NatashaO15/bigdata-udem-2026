@@ -11,7 +11,7 @@
 | 03. Antes de deduplicar | [Consultar](03_antes_deduplicar/) |
 | 04. Después de deduplicar | [Consultar](04_despues_deduplicar/) |
 | 05. Reprocesamiento | [Consultar](05_reprocesamiento/) |
-| 06. Ejecución final | Pendiente |
-| 07. Conciliación | Pendiente |
-| 08. Costos | Pendiente |
-| 09. Resultados de negocio | Pendiente |
+| 06. Ejecución final | [Consultar](06_ejecucion_final/) |
+| 07. Conciliación | [Consultar](07_conciliacion/) |
+| 08. Costos | [Consultar](08_costos/) |
+| 09. Resultados de negocio | [Consultar](09_resultados_negocio/) |
