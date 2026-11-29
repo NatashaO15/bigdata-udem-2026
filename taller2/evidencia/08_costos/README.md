@@ -16,7 +16,12 @@ hasta el momento de la consulta.
 
 ![Créditos Snowflake](41_creditos_snowflake.jpeg)
 
+## 4. Tiempos efectivos y costos de AWS Glue
 
-## 4. Tiempos efectivos de los jobs de AWS Glue
+Se registraron 48 corridas de Glue, con un tiempo
+acumulado de 124,8 minutos y un consumo de 4,409 DPU-h.
 
-Pendiente.
+El costo reportado fue de USD 1,94.
+
+![Costos AWS Glue](47_costos_aws_glue.jpeg)
+
