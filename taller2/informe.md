@@ -8,28 +8,84 @@
 
 **Hipótesis:** En los días de lluvia fuerte la participación de Uber sube frente a la de los días sin lluvia, porque su flota es más grande y absorbe mejor el aumento de demanda. La hipótesis es falsa si la participación de Uber se mantiene igual (diferencia menor a 1 punto porcentual) o baja.
 
+**Respuesta:** Se analizaron 239.321.529 viajes. La participación de Uber disminuyó del 75,04 % al 74,14 % con lluvia fuerte (−0,91 puntos porcentuales), y las zonas donde supera el 70 % pasaron de 244 a 237. Por lo tanto, los resultados contradicen la hipótesis. Uber mantiene su predominio independientemente del nivel de lluvia.
+
 ## 2. Conciliación entre capas
+
+## 2. Conciliación entre capas
+
+Se validaron los 12 meses de 2024, obteniendo una diferencia de cero entre las capas.
+
+| Capa | Total |
+|---|---:|
+| Bronze | 239.470.448 |
+| Descartes | 148.919 |
+| Silver | 239.321.529 |
+| Viajes en Gold | 239.321.529 |
+| Viajes en Snowflake | 239.321.529 |
+
+Los resultados confirman que no hubo pérdida de viajes válidos ni duplicación durante el procesamiento. Snowflake contiene 188.810 filas agrupadas por fecha, zona y empresa, sin combinaciones repetidas.
+
+El detalle mensual y las consultas de validación se encuentran en [conciliacion.sql](conciliacion.sql).
 
 ## 3. Costos de ejecución
 
-### Snowflake
+| Recurso | Consumo | Costo |
+|---|---|---|
+| Glue Small (2 workers) | 3,911 DPU-h | USD 1,72 |
+| Glue Medium (4 workers) | 0,498 DPU-h | USD 0,22 |
+| **Total AWS Glue** | **4,409 DPU-h** | **USD 1,94** |
+| Snowflake (X-Small) | 3,2534 créditos | Cuenta de prueba |
 
-### AWS Glue
+La ejecución de los 12 meses tardó 2 horas, 5 minutos y 34 segundos. Con `glue_small`, el promedio mensual fue de 10:35 minutos, mientras que febrero con `glue_medium` tardó 9:12 minutos.
 
-### Configuración recomendada
+**Configuración recomendada:** `glue_small`, debido a su menor costo y tiempo de ejecución adecuado. Duplicar los workers solo representó una reducción observada del 13 % en el tiempo, aunque la comparación corresponde a meses diferentes.
+
+[Evidencias de costos](evidencia/08_costos/).
 
 ## 4. Calidad de los datos
 
 ### 4.1. Función de deduplicación
 
+La función `deduplicar` identifica registros repetidos mediante `_hash_fila` y conserva el registro de la ingesta más reciente. Se aplica después de la limpieza en las tres tablas Silver para evitar que los cruces multipliquen los viajes.
+
 ### 4.2. Validación antes y después
+
+| Indicador | Antes | Después |
+|---|---:|---:|
+| Filas en Silver | 2.000 | 1.000 |
+| Hashes distintos | 1.000 | 1.000 |
+| Viajes en Gold | 8.000 | 1.000 |
+| Viajes en Snowflake | 8.000 | 1.000 |
+
+La deduplicación corrigió la multiplicación de viajes durante el procesamiento.
 
 ### 4.3. Reprocesamiento
 
+Al reprocesar enero con `limite = 1000`, Bronze alcanzó cuatro lotes, mientras que Silver, Gold y Snowflake mantuvieron los 1.000 viajes. Esto demuestra la idempotencia del pipeline.
+
 ### 4.4. Validación de viajes en Gold
+
+Contar únicamente las filas de Gold no permite detectar viajes duplicados, debido a la agrupación por fecha, zona y empresa. Por ello, se valida `SUM(viajes)` frente al número de filas de Silver.
 
 ### 4.5. Reglas de calidad y descartes
 
+| Motivo de descarte | Enero |
+|---|---:|
+| Fecha nula | 0 |
+| Ubicación nula | 0 |
+| Distancia inválida | 4.946 |
+| Tarifa inválida | 7.331 |
+| Duración inválida | 1.630 |
+| Fuera del mes | 0 |
+| **Total** | **13.907** |
+
+Durante 2024 se descartaron 148.919 registros, equivalentes al 0,06 % de Bronze. El detalle de la validación se encuentra en [conciliacion.sql](conciliacion.sql).
+
 ## 5. Evidencias
+
+Las evidencias corresponden a las ejecuciones realizadas en las cuentas de AWS y Snowflake de la anfitriona del equipo. Incluyen las pruebas de calidad, el reprocesamiento, la conciliación, los costos y los resultados de negocio.
+
+[Ver índice de evidencias](evidencia/README.md).
 
 [Ver evidencias](evidencia/README.md)
