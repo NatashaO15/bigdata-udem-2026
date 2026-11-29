@@ -51,3 +51,17 @@ Historial de ejecuciones exitosas del pipeline_taxi.
 Se registraron 48 ejecuciones exitosas en AWS Glue, con una tasa de éxito del 100 %, sin ejecuciones fallidas ni canceladas.
 
 ![Ejecuciones exitosas de Glue](53_glue_job_exitoso.jpeg)
+
+## 6. Apagado de servicios
+
+Al finalizar el taller, se ejecutaron los comandos `make airflow-off` y `make airflow-local-down`.
+
+Mediante `make estado`, se verificó que el warehouse de Snowflake se encontraba suspendido y que los últimos jobs de Glue finalizaron exitosamente.
+
+También se confirmó que la instancia EC2 y el Code Editor de SageMaker se encontraban detenidos (`Stopped`). El servicio Docker local no estaba accesible.
+
+![Apagado de servicios](54_apagado_servicios.jpeg)
+
+![Verificación del apagado](55_verificacion_apagado.jpeg)
+
+![SageMaker detenido](56_sagemaker_detenido.jpeg)
