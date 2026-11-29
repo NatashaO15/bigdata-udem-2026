@@ -128,7 +128,9 @@ Antes y después de deduplicar, la tabla mantuvo 304 filas agrupadas, pero la su
 | Fuera del mes | 0 |
 | **Total** | **13.907** |
 
-En todo 2024 se descartaron 148.919 registros: 55.214 por distancia, 74.818 por tarifa y 18.887 por duración; las reglas de fecha nula, ubicación nula y fuera del mes no detectaron nada, lo que indica que en esas columnas el dato venía bien. Octubre (23.076) y diciembre (40.483) tienen más descartes que el resto por la regla de tarifa (base_passenger_fare en 0 o negativa): 17.218 y 33.875 viajes. deduplicar no quitó filas en el año completo, porque bronze tiene un lote por mes y la fuente no trae repetidos. [Desglose anual de descartes](evidencia/07_conciliacion/conciliacion_athena_12_meses.csv).
+En todo 2024 se descartaron 148.919 registros: 55.214 por distancia, 74.818 por tarifa y 18.887 por duración; las reglas de fecha nula, ubicación nula y fuera del mes no detectaron nada, lo que indica que en esas columnas el dato venía bien. Octubre (23.076) y diciembre (40.483) tienen más descartes que el resto por la regla de tarifa (base_passenger_fare en 0 o negativa): 17.218 y 33.875 viajes. deduplicar no quitó filas en el año completo, porque bronze tiene un lote por mes y la fuente no trae repetidos. 
+**Reglas propias de Gold:** Se asigna el nivel `sin_dato` cuando falta información climática y `Desconocido` cuando no se encuentra la zona en el lookup. Durante 2024 se registraron 0 días sin datos climáticos y 0 viajes con borough `Desconocido`.
+[Desglose anual de descartes](evidencia/07_conciliacion/conciliacion_athena_12_meses.csv).
 
 ## 5. Evidencias
 
