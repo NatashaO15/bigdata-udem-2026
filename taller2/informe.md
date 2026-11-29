@@ -30,18 +30,27 @@ El detalle mensual y las consultas de validación se encuentran en [conciliacion
 
 ## 3. Costos de ejecución
 
-| Recurso | Consumo | Costo |
-|---|---|---|
-| Glue Small (2 workers) | 3,911 DPU-h | USD 1,72 |
-| Glue Medium (4 workers) | 0,498 DPU-h | USD 0,22 |
-| **Total AWS Glue** | **4,409 DPU-h** | **USD 1,94** |
-| Snowflake (X-Small) | 3,2534 créditos | Cuenta de prueba |
+## 3. Costos de ejecución
 
-Los 3,2534 créditos de Snowflake corresponden al consumo acumulado del warehouse BIGDATA_WH desde el 18 de noviembre de 2026 hasta la consulta realizada el 28 de noviembre. Este consumo puede incluir otras actividades del curso.
+| Recurso | Costo estimado |
+|---|---:|
+| Glue Small (2 workers) | USD 1,72 |
+| Glue Medium (4 workers) | USD 0,22 |
+| Athena | USD 0,03 |
+| S3 | USD 0,02 |
+| Airflow (SageMaker y EC2) | USD 0,89 |
+| Otros servicios | USD 0,05 |
+| **Total AWS** | **USD 2,93** |
+| **Cargo adicional efectivo** | **USD 0,00** |
+| Snowflake (X-Small) | 3,2534 créditos acumulados |
 
-La ejecución de los 12 meses tardó 2 horas, 5 minutos y 34 segundos. Con `glue_small`, el promedio mensual fue de 10:35 minutos, mientras que febrero con `glue_medium` tardó 9:12 minutos.
+Los costos de AWS fueron cubiertos por los créditos gratuitos de la cuenta, sin generar recargos adicionales. Se excluyeron los costos fijos del 26 y 27 de noviembre, por no corresponder a la ejecución del taller.
 
-**Configuración recomendada:** `glue_small`, debido a su menor costo y tiempo de ejecución adecuado. Duplicar los workers solo representó una reducción observada del 13 % en el tiempo, aunque la comparación corresponde a meses diferentes.
+El costo de Glue (USD 1,94) se obtuvo del historial de las 48 corridas, debido al retraso en la actualización de Cost Explorer y a la diferencia horaria UTC.
+
+El procesamiento de los 12 meses tardó 2 horas, 5 minutos y 34 segundos. Con `glue_small`, el promedio mensual fue de 10 minutos y 35 segundos, mientras que febrero con `glue_medium` tardó 9 minutos y 12 segundos.
+
+**Configuración recomendada:** `glue_small`, por su menor costo. Duplicar los workers no redujo el tiempo a la mitad; la reducción observada fue del 13 %, comparando meses diferentes.
 
 [Evidencias de costos](evidencia/08_costos/).
 
