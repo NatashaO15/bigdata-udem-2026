@@ -22,3 +22,9 @@
 ## 5. Aprobación y fusión del código
 
 ![PR código](26_pr_codigo_aprobado.jpeg)
+
+## 6. Revisión y fusión del PR de consultas SQL
+
+El Pull Request #4 fue revisado por otro integrante del equipo y fusionado en `main` con los cinco checks del CI aprobados.
+
+![Revisión y merge SQL](48_pr_sql_revision_merge.jpeg)
