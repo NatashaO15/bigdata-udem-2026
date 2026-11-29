@@ -38,17 +38,17 @@ El detalle mensual y las consultas de validación se encuentran en [conciliacion
 | S3 | USD 0,02 |
 | Airflow (SageMaker y EC2) | USD 0,89 |
 | Otros servicios | USD 0,05 |
-| **Total AWS** | **USD 2,93** |
-| **Cargo adicional efectivo** | **USD 0,00** |
+| **Total AWS estimado** | **USD 2,93** |
+| **Cargo adicional efectivo al momento de la consulta** | **USD 0,00** |
 | Snowflake (X-Small) | 3,2534 créditos acumulados |
 
-Los costos de AWS fueron cubiertos por los créditos gratuitos de la cuenta, sin generar recargos adicionales. Se excluyeron los costos fijos del 26 y 27 de noviembre, por no corresponder a la ejecución del taller.
-
-El costo de Glue (USD 1,94) se obtuvo del historial de las 48 corridas, debido al retraso en la actualización de Cost Explorer y a la diferencia horaria UTC.
+El costo de Glue (USD 1,94) se obtuvo del historial de 48 corridas, con 124,8 minutos de ejecución y un consumo de 4,409 DPU-h. Los créditos de Snowflake corresponden al consumo acumulado desde el 18 de noviembre hasta la consulta del 28 de noviembre.
 
 El procesamiento de los 12 meses tardó 2 horas, 5 minutos y 34 segundos. Con `glue_small`, el promedio mensual fue de 10 minutos y 35 segundos, mientras que febrero con `glue_medium` tardó 9 minutos y 12 segundos.
 
 **Configuración recomendada:** `glue_small`, por su menor costo. Duplicar los workers no redujo el tiempo a la mitad; la reducción observada fue del 13 %, comparando meses diferentes.
+
+**Nota:** Los costos de AWS son provisionales debido al retraso en la actualización de Cost Explorer y a la diferencia horaria UTC. El consumo registrado fue cubierto por los créditos gratuitos, sin generar cargos adicionales hasta el momento de la consulta. Se excluyeron los costos fijos del 26 y 27 de noviembre por no corresponder a la ejecución del taller.
 
 [Evidencias de costos](evidencia/08_costos/).
 
