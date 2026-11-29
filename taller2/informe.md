@@ -88,7 +88,10 @@ Al reprocesar enero con `limite = 1000`, Bronze alcanzó cuatro lotes, mientras 
 
 ### 4.4. Validación de viajes en Gold
 
-Contar únicamente las filas de Gold no permite detectar viajes duplicados, debido a la agrupación por fecha, zona y empresa. Por ello, se valida `SUM(viajes)` frente al número de filas de Silver.
+Antes y después de deduplicar, la tabla mantuvo 304 filas agrupadas, pero la suma de viajes disminuyó de 8.000 a 1.000. Esto demuestra que contar las filas de Gold no permite detectar duplicados. Por ello, se compara `SUM(viajes)` con el número de filas de Silver.
+
+[Evidencia antes](evidencia/03_antes_deduplicar/10_antes_snowflake.jpeg) y [evidencia después](evidencia/04_despues_deduplicar/18_snowflake_despues.jpeg).
+
 
 ### 4.5. Reglas de calidad y descartes
 
