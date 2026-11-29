@@ -11,7 +11,7 @@
 ## 3. Créditos consumidos en Snowflake
 
 El warehouse BIGDATA_WH registró un consumo total
-de 3,2534 créditos desde el 18 de noviembre de 2026
+de 2,7470 créditos el 28 de noviembre de 2026
 hasta el momento de la consulta.
 
 ![Créditos Snowflake](41_creditos_snowflake.jpeg)
