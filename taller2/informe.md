@@ -60,6 +60,28 @@ La función `deduplicar` identifica registros repetidos mediante `_hash_fila` y 
 
 La deduplicación corrigió la multiplicación de viajes durante el procesamiento.
 
+**Consulta en Athena:**
+
+```sql
+SELECT COUNT(*) AS filas,
+       COUNT(DISTINCT _hash_fila) AS hashes_distintos
+FROM bigdata_lake.dev_silver_fhvhv
+WHERE mes = '2024-01';
+```
+
+**Consulta en Snowflake:**
+
+```sql
+SELECT SUM(VIAJES) AS VIAJES_SNOWFLAKE,
+       COUNT(*) AS FILAS
+FROM BIGDATA.DEV.SINERGIA4_CONCENTRACION_LLUVIA;
+```
+
+**Evidencias:**
+
+- [Antes de deduplicar](evidencia/03_antes_deduplicar/).
+- [Después de deduplicar](evidencia/04_despues_deduplicar/).
+
 ### 4.3. Reprocesamiento
 
 Al reprocesar enero con `limite = 1000`, Bronze alcanzó cuatro lotes, mientras que Silver, Gold y Snowflake mantuvieron los 1.000 viajes. Esto demuestra la idempotencia del pipeline.
