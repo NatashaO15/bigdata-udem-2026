@@ -10,7 +10,7 @@
 
 ## 3. Conciliación Silver y Gold de enero
 
-![Silver y Gold](35_conciliacion_silver_gold_enero.jpeg)
+![Silver y Gold](35_conciliacion_silver_gold_ener.jpeg)
 
 ## 4. Conciliación anual en Athena
 
