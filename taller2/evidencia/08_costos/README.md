@@ -1,5 +1,17 @@
 # Evidencias de costos y dimensionamiento
 
+| Recurso | Fuente | Consumo | Costo |
+|---|---|---|---|
+| Glue Small (2 workers) | Historial de Glue | 45 corridas, 3,911 DPU-h | USD 1,72 |
+| Glue Medium (4 workers) | Historial de Glue | 3 corridas, 0,498 DPU-h | USD 0,22 |
+| Athena | Historial de consultas | 84 consultas, 6,58 GB | USD 0,03 |
+| S3 | Cost Explorer | Almacenamiento y lecturas | USD 0,02 |
+| Airflow de dev (Code Editor, SageMaker) | Cost Explorer | Día de trabajo | USD 0,72 |
+| Airflow de prod (VM EC2) | Cost Explorer | Encendida por el Deploy y apagada | USD 0,17 |
+| Otros (Secrets Manager, VPC) | Cost Explorer | Cargos fijos | USD 0,05 |
+| *Total AWS* | | | *≈ USD 2,93* |
+| Snowflake (X-Small) | WAREHOUSE_METERING_HISTORY | 1 crédito por hora | *2,77 créditos* |
+
 ## 1. Duración de las ejecuciones mensuales
 
 ![Duración anual](39_duracion_pipeline_anual.jpeg)
