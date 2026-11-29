@@ -4,13 +4,13 @@
 
 ## 1. Pregunta de negocio e hipótesis (Respuesta)
 
-**Pregunta de negocio:** ¿Cambia la participación de Uber frente a Lyft según el nivel de lluvia del día en Nueva York, en enero de 2024 (viajes FHVHV de la TLC y lluvia diaria de Open-Meteo)?.
+**Pregunta de negocio:** ¿La lluvia cambia la concentración del mercado entre Uber y Lyft por zona en Nueva York durante 2024?
 
-**Hipótesis:** En los días de lluvia fuerte la participación de Uber sube frente a la de los días sin lluvia, porque su flota es más grande y absorbe mejor el aumento de demanda. La hipótesis es falsa si la participación de Uber se mantiene igual (diferencia menor a 1 punto porcentual) o baja.
+**Hipótesis:** Con lluvia fuerte, la participación de Uber aumenta al menos un punto porcentual y aumentan las zonas donde supera el 70 % de los viajes.
 
-**Respuesta:** Se analizaron 239.321.529 viajes. La participación de Uber disminuyó del 75,04 % al 74,14 % con lluvia fuerte (−0,91 puntos porcentuales), y las zonas donde supera el 70 % pasaron de 244 a 237. Por lo tanto, los resultados contradicen la hipótesis. Uber mantiene su predominio independientemente del nivel de lluvia.
+**Respuesta:** Se analizaron 239.321.529 viajes. La participación de Uber disminuyó del 75,04 % al 74,14 % con lluvia fuerte (−0,91 puntos porcentuales), y las zonas donde supera el 70 % pasaron de 244 a 237. Los resultados contradicen la hipótesis, aunque Uber mantiene su predominio independientemente del nivel de lluvia. Se identifica una asociación, no una relación causal.
 
-## 2. Conciliación entre capas
+Consultas y resultados en respuesta.sql.
 
 ## 2. Conciliación entre capas
 
@@ -85,7 +85,5 @@ Durante 2024 se descartaron 148.919 registros, equivalentes al 0,06 % de Bronze.
 ## 5. Evidencias
 
 Las evidencias corresponden a las ejecuciones realizadas en las cuentas de AWS y Snowflake de la anfitriona del equipo. Incluyen las pruebas de calidad, el reprocesamiento, la conciliación, los costos y los resultados de negocio.
-
-[Ver índice de evidencias](evidencia/README.md).
 
 [Ver evidencias](evidencia/README.md)
