@@ -45,3 +45,9 @@ Duración total: 9 minutos y 12 segundos.
 Historial de ejecuciones exitosas del pipeline_taxi.
 
 ![Ejecuciones](32_airflow_ejecuciones_anuales.jpeg)
+
+## 5. Ejecuciones exitosas en AWS Glue
+
+Se registraron 48 ejecuciones exitosas en AWS Glue, con una tasa de éxito del 100 %, sin ejecuciones fallidas ni canceladas.
+
+![Ejecuciones exitosas de Glue](53_glue_job_exitoso.jpeg)
