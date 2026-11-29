@@ -32,7 +32,7 @@ La evidencia sale de la cuenta de la anfitriona (AWS y Snowflake de Natasha). Mi
 | Capa | gold |
 | Archivo y función donde va | `src/pipeline/gold.py`, función nueva `viajes_por_zona_empresa_y_lluvia` (en `TABLAS_GOLD` con el nombre `sinergia4_concentracion_lluvia`), y su `CREATE TABLE` en `src/pipeline/carga.py` (en `TABLAS_A_CARGAR`, el mismo de `taller2/crear_tablas.sql`) |
 | Qué se agrega o cambia | Columna `nivel_lluvia` y una tabla de gold con grano fecha × zona de recogida × empresa: `fecha`, `pu_location_id`, `borough`, `zona`, `empresa`, `lluvia_mm`, `nivel_lluvia`, `viajes`, `ingreso_total`, `propina_total`. Un viaje sin zona en el lookup queda con borough `Desconocido` (no se pierde). |
-| Definición exacta | `nivel_lluvia` sale de `lluvia_mm` del día: `sin_lluvia` si es 0; `ligera` si es mayor que 0 y menor que 5 mm; `fuerte` si es de 5 mm o más; `sin_dato` si es nula (día sin clima). Los umbrales son provisionales y se confirman con la distribución de los 366 días de 2024 (ver sección 9). |
+| Definición exacta | `nivel_lluvia` sale de `lluvia_mm` del día: `sin_lluvia` si es 0; `ligera` si es mayor que 0 y menor que 5 mm; `fuerte` si es de 5 mm o más; `sin_dato` si es nula (día sin clima).
 | Por qué lo necesita la pregunta | El gold de la casa agrupa por borough y franja, no por empresa, zona ni nivel de lluvia: sin esta tabla no se puede medir la participación de cada plataforma por zona en días con y sin lluvia. |
 
 ## 5. Cómo se comprobará
@@ -78,3 +78,5 @@ La evidencia sale de la cuenta de la anfitriona (AWS y Snowflake de Natasha). Mi
 | 2026-11-28 | Se definen los roles del Taller 2 y entra Juan Carlos Monterrosa al equipo | Cambio de integrantes respecto al Taller 1 |
 | 2026-11-28 | Umbrales de `nivel_lluvia` provisionales (0 / menos de 5 mm / 5 mm o más) | Se confirman con los días de 2024 en Athena antes de la corrida final |
 | 2026-11-28 | La pregunta pasa de «participación de Uber frente a Lyft según la lluvia, en enero de 2024» a «concentración del mercado por zona según la lluvia, en todo 2024». La tabla de gold pasa de `sinergia4_lluvia_empresa` (fecha × empresa) a `sinergia4_concentracion_lluvia` (fecha × zona × empresa). | Asesoría con el instructor: retomar la pregunta del Taller 1 (caso A) y analizar el año completo, porque un solo mes no es concluyente |
+
+| 2026-11-28 | Se confirman los umbrales de `nivel_lluvia`: 0 mm, mayor que 0 y menor que 5 mm, y 5 mm o más. | Validación de la distribución de los 366 días de 2024: 187 sin lluvia, 116 con lluvia ligera y 63 con lluvia fuerte. Confirmación por parte del equipo. |
