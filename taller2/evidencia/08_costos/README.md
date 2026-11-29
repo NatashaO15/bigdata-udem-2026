@@ -10,7 +10,7 @@
 | Airflow de prod (VM EC2) | Cost Explorer | Encendida por el Deploy y apagada | USD 0,17 |
 | Otros (Secrets Manager, VPC) | Cost Explorer | Cargos fijos | USD 0,05 |
 | *Total AWS* | | | *≈ USD 2,93* |
-| Snowflake (X-Small) | WAREHOUSE_METERING_HISTORY | 1 crédito por hora | *2,77 créditos* |
+| Snowflake (X-Small) | WAREHOUSE_METERING_HISTORY | Consumo acumulado del 18 al 28 de noviembre | 3,2534 créditos |
 
 ## 1. Duración de las ejecuciones mensuales
 
