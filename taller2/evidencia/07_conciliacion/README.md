@@ -23,3 +23,12 @@
 ## 6. Tabla de control
 
 ![Watermark](38_tabla_control_watermark.jpeg)
+
+
+## 7. Validación del grano de la tabla del equipo
+
+La consulta no devuelve resultados, lo que confirma
+que no existen combinaciones repetidas de fecha,
+zona de recogida y empresa en la tabla de Snowflake.
+
+![Validación del grano](46_validacion_grano_snowflake.jpeg)
