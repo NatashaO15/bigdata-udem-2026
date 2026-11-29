@@ -22,3 +22,26 @@ Duración total: 10 minutos y 44 segundos.
 - Reprocesar: false.
 
 ![Parámetros enero](29_parametros_enero.jpeg)
+
+## 3. Ejecución completa de febrero de 2024
+
+Las cuatro tareas finalizaron exitosamente.
+
+Duración total: 9 minutos y 12 segundos.
+
+![Airflow febrero](30_airflow_febrero.jpeg)
+
+### Parámetros de ejecución
+
+- Cómputo: glue_medium.
+- Mes: 2024-02.
+- Límite: todos.
+- Reprocesar: false.
+
+![Parámetros febrero](31_parametros_febrero.jpeg)
+
+## 4. Ejecuciones del pipeline
+
+Historial de ejecuciones exitosas del pipeline_taxi.
+
+![Ejecuciones](32_airflow_ejecuciones_anuales.jpeg)
