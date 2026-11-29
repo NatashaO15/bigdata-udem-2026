@@ -32,3 +32,9 @@ que no existen combinaciones repetidas de fecha,
 zona de recogida y empresa en la tabla de Snowflake.
 
 ![Validación del grano](46_validacion_grano_snowflake.jpeg)
+
+## 8. Conciliación detallada de los 12 meses
+
+El archivo contiene los resultados mensuales y anuales de la conciliación en Athena, incluyendo el desglose de descartes por regla de calidad.
+
+[Consultar resultados de conciliación anual](conciliacion_athena_12_meses.csv).
