@@ -32,7 +32,7 @@ La evidencia sale de la cuenta de la anfitriona (AWS y Snowflake de Natasha). Mi
 | Capa | gold |
 | Archivo y función donde va | `src/pipeline/gold.py`, función nueva `viajes_por_zona_empresa_y_lluvia` (en `TABLAS_GOLD` con el nombre `sinergia4_concentracion_lluvia`), y su `CREATE TABLE` en `src/pipeline/carga.py` (en `TABLAS_A_CARGAR`, el mismo de `taller2/crear_tablas.sql`) |
 | Qué se agrega o cambia | Columna `nivel_lluvia` y una tabla de gold con grano fecha × zona de recogida × empresa: `fecha`, `pu_location_id`, `borough`, `zona`, `empresa`, `lluvia_mm`, `nivel_lluvia`, `viajes`, `ingreso_total`, `propina_total`. Un viaje sin zona en el lookup queda con borough `Desconocido` (no se pierde). |
-| Definición exacta | `nivel_lluvia` sale de `lluvia_mm` del día: `sin_lluvia` si es 0; `ligera` si es mayor que 0 y menor que 5 mm; `fuerte` si es de 5 mm o más; `sin_dato` si es nula (día sin clima).
+| Definición exacta | `nivel_lluvia` sale de `lluvia_mm` del día: `sin_lluvia` si es 0; `ligera` si es mayor que 0 y menor que 5 mm; `fuerte` si es de 5 mm o más; `sin_dato` si es nula (día sin clima). |
 | Por qué lo necesita la pregunta | El gold de la casa agrupa por borough y franja, no por empresa, zona ni nivel de lluvia: sin esta tabla no se puede medir la participación de cada plataforma por zona en días con y sin lluvia. |
 
 ## 5. Cómo se comprobará
@@ -53,14 +53,14 @@ La evidencia sale de la cuenta de la anfitriona (AWS y Snowflake de Natasha). Mi
 
 | Riesgo | Cómo lo manejaremos |
 |---|---|
-| La lluvia se repite en todas las filas del día | La tabla tiene una fila por fecha y empresa; los días se cuentan con `COUNT(DISTINCT FECHA)`, nunca sumando `lluvia_mm` |
+| La lluvia se repite en todas las filas del día | La tabla tiene una fila por fecha, zona y empresa; los días se cuentan con `COUNT(DISTINCT FECHA)`, nunca sumando `lluvia_mm` |
 | Promediar participaciones de días distintos (promedio de promedios) | La participación se calcula con sumas de viajes (`SUM / SUM`), ponderada por viajes |
 | Pocos días de lluvia fuerte | Se analiza el año completo (366 días); se revisa la distribución antes de fijar los umbrales y se reporta cuántos días tiene cada nivel |
 | Zonas con pocos viajes dan participaciones extremas | Solo se cuentan zona-nivel con al menos 100 viajes (umbral del Taller 1); las excluidas se reportan |
 | Correr 12 meses en Glue toma horas | Una corrida por mes con `glue_small`, empezando por enero; se anota el tiempo de cada mes para el informe de costo |
 | Días sin dato de clima (`lluvia_mm` nula) | Nivel `sin_dato`, contado aparte y reportado |
 | Duplicados al reprocesar (×8 en gold) | `agregar_metadatos` y `deduplicar` escritos; comprobar `COUNT(*)` = `COUNT(DISTINCT _hash_fila)` en silver |
-| Glue o Snowflake se quedan sin presupuesto | Un solo mes, `glue_small`, pruebas con `limite = 1000`, y apagar al terminar cada sesión |
+| Glue o Snowflake se quedan sin presupuesto | Una corrida por mes, `glue_small`, pruebas con `limite = 1000`, y apagar al terminar cada sesión |
 
 ## 8. Acuerdos de trabajo
 
