@@ -60,16 +60,16 @@ La función `deduplicar` identifica registros repetidos mediante `_hash_fila` y 
 
 ### 4.2. Validación antes y después
 
+Se realizaron pruebas en enero de 2024 con `limite = 1000` para comprobar el funcionamiento de la deduplicación.
+
 | Indicador | Antes | Después |
 |---|---:|---:|
 | Filas en Silver | 2.000 | 1.000 |
 | Hashes distintos | 1.000 | 1.000 |
-| Viajes en Gold | 8.000 | 1.000 |
+| Viajes en Gold de la casa | 8.000 | 1.000 |
 | Viajes en Snowflake | 8.000 | 1.000 |
 
-La deduplicación corrigió la multiplicación de viajes durante el procesamiento.
-
-**Consulta en Athena:**
+**Consulta en Athena: validación de hashes**
 
 ```sql
 SELECT COUNT(*) AS filas,
@@ -78,7 +78,18 @@ FROM bigdata_lake.dev_silver_fhvhv
 WHERE mes = '2024-01';
 ```
 
-**Consulta en Snowflake:**
+**Consulta en Athena: comparación Silver y Gold**
+
+```sql
+SELECT (SELECT COUNT(*)
+        FROM bigdata_lake.dev_silver_fhvhv
+        WHERE mes = '2024-01') AS filas_silver,
+       (SELECT SUM(viajes)
+        FROM bigdata_lake.dev_gold_tarifa_por_milla_barrio
+        WHERE mes = '2024-01') AS viajes_gold;
+```
+
+**Consulta en Snowflake: validación de la tabla del equipo**
 
 ```sql
 SELECT SUM(VIAJES) AS VIAJES_SNOWFLAKE,
@@ -86,10 +97,13 @@ SELECT SUM(VIAJES) AS VIAJES_SNOWFLAKE,
 FROM BIGDATA.DEV.SINERGIA4_CONCENTRACION_LLUVIA;
 ```
 
+Antes de deduplicar, los registros repetidos multiplicaban los viajes. Después de aplicar la función, las 1.000 filas de Silver coinciden con los 1.000 hashes distintos y los 1.000 viajes de Gold y Snowflake.
+
 **Evidencias:**
 
 - [Antes de deduplicar](evidencia/03_antes_deduplicar/).
 - [Después de deduplicar](evidencia/04_despues_deduplicar/).
+
 
 ### 4.3. Reprocesamiento
 
